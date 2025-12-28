@@ -1,0 +1,18 @@
+<h2>Counselor Dashboard</h2>
+
+{% for s in students %}
+<p>{{ s.name }} - {{ s.risk }}</p>
+{% endfor %}
+
+<form method="post">
+<select name="student">
+{% for s in students %}
+<option>{{ s.name }}</option>
+{% endfor %}
+</select><br>
+
+<textarea name="suggestion" required></textarea><br>
+<button>Send</button>
+</form>
+
+<p>{{ message }}</p>

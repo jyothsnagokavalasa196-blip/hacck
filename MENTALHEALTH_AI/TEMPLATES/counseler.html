@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counselor Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        h2 {
+            color: #c0392b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background-color: #e74c3c;
+            color: white;
+        }
+        textarea {
+            width: 90%;
+            height: 60px;
+        }
+        button {
+            padding: 6px 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🔴 Counselor Dashboard – High Risk Students</h2>
+
+{% if students|length == 0 %}
+    <p>No high-risk students currently.</p>
+{% else %}
+
+<table>
+    <tr>
+        <th>Student Name</th>
+        <th>Risk Level</th>
+        <th>Suggestion</th>
+        <th>Submit</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.risk }}</td>
+        <td>
+            <form method="post">
+                <input type="hidden" name="student_name" value="{{ s.name }}">
+                <textarea name="suggestion" placeholder="Enter counselor advice"></textarea>
+        </td>
+        <td>
+                <button type="submit">Send</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endif %}
+
+<br>
+<a href="/logout">Logout</a>
+
+</body>
+</html>
